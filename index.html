@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validação de Números - EBAC</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f7f7f7;
+    }
+
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 350px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    label, input {
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .mensagem {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .positivo {
+      color: green;
+    }
+
+    .negativo {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Validação de Campos Numéricos</h2>
+  
+  <form id="formulario">
+    <label for="campoA">Campo A:</label>
+    <input type="number" id="campoA" name="campoA" required>
+
+    <label for="campoB">Campo B:</label>
+    <input type="number" id="campoB" name="campoB" required>
+
+    <button type="submit">Validar</button>
+
+    <p id="mensagem" class="mensagem"></p>
+  </form>
+
+  <script>
+    // Captura o formulário e o elemento de mensagem
+    const form = document.getElementById('formulario');
+    const mensagem = document.getElementById('mensagem');
+
+    // Adiciona o evento de submissão
+    form.addEventListener('submit', function(event) {
+      event.preventDefault(); // impede o envio tradicional
+
+      const campoA = parseFloat(document.getElementById('campoA').value);
+      const campoB = parseFloat(document.getElementById('campoB').value);
+
+      if (campoB > campoA) {
+        mensagem.textContent = "✅ Formulário válido! O número B é maior que o número A.";
+        mensagem.className = "mensagem positivo";
+      } else {
+        mensagem.textContent = "❌ Formulário inválido! O número B deve ser maior que o número A.";
+        mensagem.className = "mensagem negativo";
+      }
+    });
+  </script>
+
+</body>
+</html>
